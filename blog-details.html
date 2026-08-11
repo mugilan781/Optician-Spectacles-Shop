@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Time &amp; Paediatric Vision — OptiLux Journal</title>
+  <meta name="description" content="Clinical review on digital screen time impact on childhood myopia and preventive optical protocols — by Dr. Suresh Iyer, OptiLux." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .post-content { max-width: 100%; }
+    .post-content h2 { font-size: var(--text-2xl) !important; margin: var(--space-10) 0 var(--space-4) !important; color: var(--text-primary); font-family: var(--font-display); font-weight: 700; }
+    .post-content p { margin-bottom: var(--space-6) !important; line-height: 1.85 !important; color: var(--text-secondary); font-size: 1.125rem !important; }
+    .post-content ul, .post-content ol { margin-bottom: var(--space-6) !important; padding-left: var(--space-6); }
+    .post-content li { margin-bottom: var(--space-3) !important; line-height: 1.8 !important; color: var(--text-secondary); }
+    .post-content blockquote { border-left: 4px solid var(--sapphire); padding: var(--space-4) var(--space-6); background: rgba(30,53,47,0.05); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: var(--space-8) 0; }
+    .post-content blockquote p { margin-bottom: 0 !important; font-style: italic; font-size: var(--text-md); color: var(--text-primary); }
+
+    /* ─── Centered Single-Column Layout ─── */
+    .blog-details-grid {
+      display: block !important;
+      width: 100% !important;
+    }
+    .article-main-col {
+      max-width: 900px !important;
+      margin: 0 auto !important;
+      padding: 0 var(--space-4) !important;
+    }
+
+    /* ─── Premium Featured Image ─── */
+    .article-featured-img-wrap {
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: 520px !important;
+      border-radius: var(--radius-2xl) !important;
+      margin: var(--space-8) auto !important;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg) !important;
+    }
+    .article-featured-img-wrap img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+    
+    /* ─── Previous / Next Nav ─── */
+    .prev-next-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (min-width: 576px) {
+      .prev-next-nav {
+        flex-direction: row;
+        gap: var(--space-8);
+      }
+    }
+    .nav-arrow-link {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      flex: 1;
+      max-width: 45%;
+      transition: opacity 0.2s ease;
+    }
+    .nav-arrow-link:hover {
+      opacity: 0.8;
+    }
+    .arrow-label {
+      font-size: var(--text-xs);
+      color: var(--sapphire);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .arrow-title {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    @media (max-width: 575px) {
+      .nav-arrow-link {
+        max-width: 100%;
+        width: 100%;
+      }
+      .nav-divider {
+        display: none;
+      }
+    }
+
+    /* ─── Takeaway Cards ─── */
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+    .takeaway-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .takeaway-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .takeaway-icon {
+      color: var(--emerald);
+      margin-bottom: var(--space-1);
+    }
+    .takeaway-card p {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ─── Accordion ─── */
+    .accordion-item {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      margin-bottom: var(--space-3);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .accordion-item.active {
+      border-color: var(--sapphire);
+    }
+    .accordion-header {
+      width: 100%;
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .accordion-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+      color: var(--text-secondary);
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+      color: var(--sapphire);
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .accordion-inner {
+      padding: 0 var(--space-5) var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Light/Dark Adaptive Newsletter Placeholder ─── */
+    [data-theme="light"] .newsletter-cta-card .footer-newsletter input::placeholder {
+      color: #555555 !important;
+      opacity: 1 !important;
+    }
+    [data-theme="light"] .newsletter-cta-card .footer-newsletter input {
+      color: var(--text-primary) !important;
+    }
+    [data-theme="dark"] .newsletter-cta-card .footer-newsletter input::placeholder {
+      color: rgba(255, 255, 255, 0.5) !important;
+      opacity: 1 !important;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-inner"><div class="preloader-logo">Opti<span>Lux</span></div><div class="preloader-bar"><div class="preloader-bar-fill"></div></div><div class="preloader-dots"><div class="preloader-dot"></div><div class="preloader-dot"></div><div class="preloader-dot"></div></div></div></div>
+<div id="page-progress"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="OptiLux Home">
+        <div class="nav-logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/><path d="M2 12h0.5"/><path d="M21.5 12h0.5"/></svg>
+        </div>
+        <div>
+          <span class="nav-logo-text">Opti<span>Lux</span></span>
+          <span class="nav-logo-sub">Precision Eyewear</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="home2.html" class="nav-link">Home 2</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-theme-toggle title="Toggle Dark Mode" aria-label="Toggle theme">
+          <span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+          <span class="icon-sun" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        </button>
+        <button class="nav-icon-btn" data-rtl-toggle title="Toggle RTL" aria-label="Toggle RTL">RTL</button>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Book Eye Test</a>
+        
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="home2.html" class="mobile-nav-link">Home 2</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="gallery.html" class="mobile-nav-link">Gallery</a>
+    <a href="blog.html" class="mobile-nav-link">Blog</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+    <a href="login.html" class="mobile-nav-link">Login</a>
+    <a href="signup.html" class="mobile-nav-link">Signup</a>
+    <a href="contact.html" class="mobile-nav-cta">Book Eye Test</a>
+  </div>
+
+<!-- ═══ SECTION 1: POST HERO ═══ -->
+<section class="page-hero" id="article-hero" style="min-height:55vh; position:relative;">
+  <div class="page-hero-bg" id="hero-bg" style="background-image: url('assets/images/hero_eye_exam.png'); background-size: cover; background-position: center; position: absolute; inset:0; z-index:1;">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(18,16,15,0.92) 0%, rgba(18,16,15,0.7) 100%)"></div>
+  </div>
+  <div class="container page-hero-content" style="position:relative; z-index:2;">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a><span>/</span>
+      <a href="blog.html">Journal</a><span>/</span>
+      <span id="breadcrumb-active" style="color:rgba(255,255,255,0.7)">Clinical Paediatrics</span>
+    </nav>
+    <div style="margin-bottom:var(--space-4)">
+      <span class="blog-category" id="hero-category" style="background:rgba(30,53,47,0.2);color:var(--sapphire-light)">Clinical Vision Care</span>
+      &nbsp;&nbsp;
+      <span style="font-size:var(--text-xs);color:rgba(255,255,255,0.5)" id="hero-meta">12 July 2026 · 8 min read</span>
+    </div>
+    <h1 id="hero-title" style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:#fff;line-height:1.15;max-width:720px;margin-bottom:var(--space-5)">Screen Time &amp; Childhood Myopia: Clinical Preventive Strategies</h1>
+    <div style="display:flex;align-items:center;gap:var(--space-3)">
+      <img id="author-img" src="assets/images/team_1.png" alt="Dr. Suresh Iyer" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--sapphire)" />
+      <div>
+        <div style="color:#fff;font-weight:600;font-size:var(--text-sm)" id="author-name">Dr. Suresh Iyer</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:var(--text-xs)" id="author-deg">MCOptom · Chief Optometrist at OptiLux</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: POST CONTENT ═══ -->
+<section class="section bg-primary">
+  <div class="container">
+    <div class="blog-details-grid">
+      <!-- Main Content -->
+      <div class="article-main-col">
+        <!-- Lead Intro -->
+        <p id="article-lead" style="font-size:var(--text-lg);font-weight:500;color:var(--text-primary);line-height:1.75;margin-bottom:var(--space-6)">Myopia prevalence in school-age children has risen markedly over recent years. Prolonged desktop and smartphone exposure alters natural binocular accommodation.</p>
+
+        <!-- Featured Image -->
+        <div class="article-featured-img-wrap" style="border-radius:var(--radius-xl);overflow:hidden;margin-bottom:var(--space-8);box-shadow:var(--shadow-md);height:400px;">
+          <img id="article-featured-img" src="assets/images/myopia_child.png" alt="Featured Article Image" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+
+        <!-- Body Content -->
+        <article class="post-content reveal" id="article-body">
+          <!-- Injected dynamically -->
+        </article>
+
+        <!-- Key Takeaways Section -->
+        <div class="takeaways-section" style="margin-top:var(--space-12)">
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-6);color:var(--text-primary)">Key Takeaways</h3>
+          <div class="takeaways-grid" id="takeaways-container">
+            <!-- Takeaway cards injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Expert Tip Container -->
+        <div class="expert-tip-box" style="margin-top:var(--space-10);padding:var(--space-6);background:rgba(42,157,143,0.05);border-left:4px solid var(--sapphire);border-radius:0 var(--radius-xl) var(--radius-xl) 0">
+          <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2);color:var(--sapphire)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <h4 style="margin:0;font-weight:700;font-size:var(--text-md)">Expert Tip</h4>
+          </div>
+          <p id="expert-tip-text" style="margin:0;font-size:var(--text-sm);color:var(--text-secondary);line-height:1.6"></p>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-accordion-section" style="margin-top:var(--space-12)">
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-6);color:var(--text-primary)">Frequently Asked Questions</h3>
+          <div class="accordion-group" id="faq-container">
+            <!-- Accordion cards injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PREVIOUS / NEXT NAVIGATION ═══ -->
+<section class="section bg-secondary" style="border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color); padding:var(--space-8) 0">
+  <div class="container">
+    <div class="prev-next-nav">
+      <a href="#" id="prev-article-btn" class="nav-arrow-link">
+        <span class="arrow-label">&larr; Previous Article</span>
+        <span class="arrow-title" id="prev-article-title">...</span>
+      </a>
+      <div class="nav-divider" style="width:1px;background:var(--border-color);height:40px;"></div>
+      <a href="#" id="next-article-btn" class="nav-arrow-link" style="text-align:right">
+        <span class="arrow-label">Next Article &rarr;</span>
+        <span class="arrow-title" id="next-article-title">...</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RELATED ARTICLES ═══ -->
+<section class="section bg-primary" aria-label="Related Publications">
+  <div class="container">
+    <div class="section-header text-center" style="margin-bottom:var(--space-8)">
+      <span class="section-label" style="justify-content:center">More from the Journal</span>
+      <h2 class="section-title text-center">Related <span>Advisories</span></h2>
+    </div>
+    <div class="grid grid-3 gap-6" id="related-articles-container">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER CTA ═══ -->
+<section class="section bg-secondary">
+  <div class="container">
+    <div class="newsletter-cta-card reveal-scale" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-2xl);padding:clamp(2rem, 5vw, 4rem);text-align:center;max-width:800px;margin-inline:auto;">
+      <span class="section-label" style="justify-content:center;color:var(--sapphire)">Newsletter</span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem, 3vw, 2.2rem);color:var(--text-primary);margin-bottom:var(--space-3)">OptiLux Monthly Eye Care Curation</h2>
+      <p style="color:var(--text-secondary);max-width:600px;margin:0 auto var(--space-6);line-height:1.6">Join thousands of patients and opticians who receive monthly briefings on dry eye therapies, visual guidelines, and styling releases.</p>
+      <form style="display:flex;gap:var(--space-3);max-width:500px;margin-inline:auto;" class="footer-newsletter">
+        <input type="email" placeholder="Enter your email address" required style="flex-grow:1;padding:var(--space-3) var(--space-4);background:var(--bg-primary);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);" />
+        <button type="submit" class="btn btn-primary" style="padding:0 var(--space-6)">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:var(--space-4);display:inline-flex" aria-label="OptiLux Home">
+            <div class="nav-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/><path d="M2 12h0.5"/><path d="M21.5 12h0.5"/></svg>
+            </div>
+            <div>
+              <span class="nav-logo-text" style="color:#fff">Opti<span>Lux</span></span>
+              <span class="nav-logo-sub">Precision Eyewear</span>
+            </div>
+          </a>
+          <p>Premium optical destination offering stylish eyewear, advanced lens solutions, and professional eye care with precision, comfort, and trusted expertise.</p>
+          <div class="footer-socials" style="margin-top:var(--space-5)">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Pinterest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 20l4 -9" />
+                <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">→ Home</a></li>
+            <li><a href="home2.html" class="footer-link">→ Home 2</a></li>
+            <li><a href="about.html" class="footer-link">→ About</a></li>
+            <li><a href="services.html" class="footer-link">→ Services</a></li>
+            <li><a href="gallery.html" class="footer-link">→ Gallery</a></li>
+            <li><a href="blog.html" class="footer-link">→ Blog</a></li>
+            <li><a href="contact.html" class="footer-link">→ Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span>42 MG Road,<br>Koramangala,<br>Bangalore,<br>560095</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href="tel:+919876543210" style="color:inherit;text-decoration:none">+91 98765 43210</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <a href="mailto:hello@optilux.in" style="color:inherit;text-decoration:none">hello@optilux.in</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.5);margin-bottom:var(--space-3)">Subscribe to receive exclusive eyewear updates, lens care tips, special offers and latest collections.</p>
+          <form class="footer-newsletter" data-form="newsletter">
+            <input type="email" placeholder="Your email" data-validate="required,email" aria-label="Newsletter email" />
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 OptiLux. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <span>|</span>
+          <a href="sitemap.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+<script src="assets/js/blog-data.js"></script>
+<script src="assets/js/blog-details.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

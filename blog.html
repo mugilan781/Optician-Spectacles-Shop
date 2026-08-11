@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optical Journal — OptiLux Eye Health &amp; Style</title>
+  <meta name="description" content="OptiLux Journal — Clinical vision care insights, eyewear trends, lens technology advisories, and paediatric eye health." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    /* ─── Editorial Categories Cards ─── */
+    .categories-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+      gap: var(--space-8) !important;
+      margin-top: var(--space-8) !important;
+    }
+
+    .category-card {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-2xl) !important;
+      overflow: hidden !important;
+      box-shadow: var(--shadow-sm) !important;
+      transition: var(--transition-spring) !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px) !important;
+      box-shadow: var(--shadow-xl) !important;
+      border-color: rgba(42, 157, 143, 0.3) !important;
+    }
+
+    .category-img-wrap {
+      height: 200px !important;
+      overflow: hidden !important;
+      position: relative !important;
+    }
+
+    .category-img-wrap img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    }
+
+    .category-card:hover .category-img-wrap img {
+      transform: scale(1.06) !important;
+    }
+
+    .category-count-badge {
+      position: absolute !important;
+      bottom: var(--space-4) !important;
+      right: var(--space-4) !important;
+      background: rgba(9, 13, 22, 0.85) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      backdrop-filter: blur(8px) !important;
+      font-size: var(--text-xs) !important;
+      font-weight: 700 !important;
+      padding: var(--space-1) var(--space-3) !important;
+      border-radius: var(--radius-full) !important;
+    }
+
+    .category-info {
+      padding: var(--space-6) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex-grow: 1 !important;
+    }
+
+    .category-info h3 {
+      font-family: var(--font-display) !important;
+      font-size: var(--text-lg) !important;
+      font-weight: 700 !important;
+      color: var(--text-primary) !important;
+      margin-bottom: var(--space-2) !important;
+    }
+
+    .category-info p {
+      font-size: var(--text-sm) !important;
+      color: var(--text-secondary) !important;
+      line-height: 1.6 !important;
+      margin-bottom: var(--space-5) !important;
+      flex-grow: 1 !important;
+    }
+
+    .category-card-cta {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: var(--space-2) !important;
+      color: var(--sapphire) !important;
+      font-weight: 700 !important;
+      font-size: var(--text-sm) !important;
+      transition: gap 0.3s ease !important;
+      text-decoration: none !important;
+    }
+
+    .category-card:hover .category-card-cta {
+      gap: var(--space-3) !important;
+      color: var(--sapphire) !important;
+    }
+
+    /* ─── Expert Contributors Grid ─── */
+    .contributors-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+      gap: var(--space-8) !important;
+      margin-top: var(--space-8) !important;
+    }
+
+    .contributor-card {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-2xl) !important;
+      padding: var(--space-6) !important;
+      box-shadow: var(--shadow-sm) !important;
+      transition: var(--transition-spring) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    .contributor-card:hover {
+      transform: translateY(-6px) !important;
+      box-shadow: var(--shadow-xl) !important;
+      border-color: rgba(42, 157, 143, 0.25) !important;
+    }
+
+    .contributor-photo-wrap {
+      width: 110px !important;
+      height: 110px !important;
+      border-radius: var(--radius-full) !important;
+      overflow: hidden !important;
+      border: 3px solid var(--border-color) !important;
+      margin-bottom: var(--space-4) !important;
+      transition: var(--transition-base) !important;
+    }
+
+    .contributor-card:hover .contributor-photo-wrap {
+      border-color: var(--sapphire) !important;
+    }
+
+    .contributor-photo-wrap img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    .contributor-card h3 {
+      font-family: var(--font-display) !important;
+      font-size: var(--text-md) !important;
+      font-weight: 700 !important;
+      color: var(--text-primary) !important;
+      margin-bottom: 2px !important;
+    }
+
+    .contributor-role {
+      font-size: var(--text-xs) !important;
+      color: var(--sapphire) !important;
+      font-weight: 600 !important;
+      margin-bottom: var(--space-3) !important;
+    }
+
+    .contributor-stats {
+      display: flex !important;
+      gap: var(--space-4) !important;
+      margin-bottom: var(--space-5) !important;
+      font-size: var(--text-xs) !important;
+      color: var(--text-muted) !important;
+      border-top: 1px solid var(--border-color) !important;
+      border-bottom: 1px solid var(--border-color) !important;
+      padding: var(--space-2) 0 !important;
+      width: 100% !important;
+      justify-content: center !important;
+    }
+
+    .contributor-stats span strong {
+      color: var(--text-primary) !important;
+    }
+
+    .contributor-btn {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+
+    /* ─── Monthly Digest Grid ─── */
+    .digest-row {
+      display: grid !important;
+      grid-template-columns: 1.1fr 0.9fr !important;
+      gap: var(--space-12) !important;
+      align-items: center !important;
+      margin-top: var(--space-8) !important;
+    }
+
+    .digest-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: var(--space-4) !important;
+    }
+
+    .digest-item {
+      display: flex !important;
+      gap: var(--space-4) !important;
+      align-items: flex-start !important;
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-xl) !important;
+      padding: var(--space-4) var(--space-5) !important;
+      box-shadow: var(--shadow-sm) !important;
+      transition: var(--transition-spring) !important;
+    }
+
+    .digest-item:hover {
+      transform: translateY(-3px) !important;
+      border-color: rgba(42, 157, 143, 0.25) !important;
+      box-shadow: var(--shadow-md) !important;
+    }
+
+    .digest-item-icon {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: var(--radius-lg) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(42, 157, 143, 0.2) !important;
+      color: var(--sapphire) !important;
+      flex-shrink: 0 !important;
+      transition: var(--transition-base) !important;
+    }
+
+    .digest-item:hover .digest-item-icon {
+      background: var(--sapphire) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+
+    .digest-item h3 {
+      font-family: var(--font-display) !important;
+      font-size: var(--text-md) !important;
+      font-weight: 700 !important;
+      color: var(--text-primary) !important;
+      margin-bottom: 2px !important;
+    }
+
+    .digest-item p {
+      font-size: var(--text-xs) !important;
+      color: var(--text-secondary) !important;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+      margin-bottom: var(--space-2) !important;
+    }
+
+    .digest-item-link {
+      font-size: 0.7rem !important;
+      color: var(--sapphire) !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+    }
+
+    .digest-item:hover .digest-item-link {
+      color: var(--sapphire) !important;
+    }
+
+    @media (max-width: 992px) {
+      .digest-row {
+        grid-template-columns: 1fr !important;
+        gap: var(--space-8) !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .contributors-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .contributor-card {
+        padding: var(--space-5) !important;
+      }
+      .contributor-stats {
+        flex-direction: column !important;
+        gap: var(--space-1) !important;
+        align-items: center !important;
+      }
+      .contributor-stats span:not([class]) {
+        display: none !important;
+      }
+      .digest-item {
+        padding: var(--space-3) var(--space-4) !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-inner"><div class="preloader-logo">Opti<span>Lux</span></div><div class="preloader-bar"><div class="preloader-bar-fill"></div></div><div class="preloader-dots"><div class="preloader-dot"></div><div class="preloader-dot"></div><div class="preloader-dot"></div></div></div></div>
+<div id="page-progress"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="OptiLux Home">
+        <div class="nav-logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/><path d="M2 12h0.5"/><path d="M21.5 12h0.5"/></svg>
+        </div>
+        <div>
+          <span class="nav-logo-text">Opti<span>Lux</span></span>
+          <span class="nav-logo-sub">Precision Eyewear</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="home2.html" class="nav-link">Home 2</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-theme-toggle title="Toggle Dark Mode" aria-label="Toggle theme">
+          <span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+          <span class="icon-sun" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        </button>
+        <button class="nav-icon-btn" data-rtl-toggle title="Toggle RTL" aria-label="Toggle RTL">RTL</button>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Book Eye Test</a>
+        
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="home2.html" class="mobile-nav-link">Home 2</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="gallery.html" class="mobile-nav-link">Gallery</a>
+    <a href="blog.html" class="mobile-nav-link">Blog</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+    <a href="login.html" class="mobile-nav-link">Login</a>
+    <a href="signup.html" class="mobile-nav-link">Signup</a>
+    <a href="contact.html" class="mobile-nav-cta">Book Eye Test</a>
+  </div>
+
+<!-- ═══ SECTION 1: PAGE HERO ═══ -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('assets/images/blog_hero.png'); background-size: cover; background-position: center;">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(18,16,15,0.92) 0%, rgba(18,16,15,0.7) 100%)"></div>
+  </div>
+  <div class="container page-hero-content">
+    <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span style="color:rgba(255,255,255,0.7)">Journal</span></nav>
+    <h1 class="page-hero-title">Optical <span style="color:var(--sapphire)">Journal</span></h1>
+    <p class="page-hero-desc">Clinical eyecare advisories, frame morphology guides, and optical lens technology releases.</p>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: FEATURED ARTICLE ═══ -->
+<section class="section bg-primary">
+  <div class="container">
+    <div class="section-header-left" style="margin-bottom:var(--space-8)">
+      <span class="section-label">Featured Journal</span>
+      <h2 class="section-title reveal" style="text-align:left">Editor's <span>Clinical Pick</span></h2>
+    </div>
+    <article class="reveal-scale" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-2xl);overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+      <div style="height:100%;min-height:380px;overflow:hidden">
+        <img src="assets/images/myopia_child.png" alt="Paediatric Screen Time &amp; Vision Health" style="width:100%;height:100%;object-fit:cover" />
+      </div>
+      <div style="padding:var(--space-10);display:flex;flex-direction:column;justify-content:center">
+        <div class="blog-meta">
+          <span class="blog-category">Clinical Vision</span>
+          <span class="blog-date">12 July, 2026</span>
+          <span class="blog-read-time">8 min read</span>
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:800;color:var(--text-primary);line-height:1.2;margin-bottom:var(--space-4)">Screen Time &amp; Childhood Myopia: Clinical Preventive Strategies</h2>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--space-6)">Myopia progression in young students has surged over the past 5 years. Chief Optometrist Dr. Suresh Iyer reviews high-energy blue-light mitigation and outdoor illumination protocols.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <img src="assets/images/team_1.png" alt="Dr. Suresh Iyer" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--sapphire)" />
+            <div>
+              <div style="font-weight:600;font-size:var(--text-sm);color:var(--text-primary)">Dr. Suresh Iyer</div>
+              <div style="font-size:var(--text-xs);color:var(--text-muted)">Chief Optometrist</div>
+            </div>
+          </div>
+          <a href="blog-details.html?id=myopia" class="btn btn-primary">Read Article →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: BLOG GRID ═══ -->
+<section class="section-sm bg-secondary">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Recent Releases</span>
+      <h2 class="section-title reveal">Optical <span>Advisories</span></h2>
+    </div>
+    <div class="grid grid-3 gap-6">
+
+      <!-- Post 1 -->
+      <article class="blog-card reveal">
+        <div class="blog-card-img" style="height:220px;overflow:hidden">
+          <img src="assets/images/blog_titanium_trends.png" alt="2026 Eyewear Trends" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+        <div class="blog-card-body" style="display:flex; flex-direction:column; height:calc(100% - 220px)">
+          <div class="blog-meta">
+            <span class="blog-category">Style Advisory</span>
+            <span class="blog-date">8 Jul 2026</span>
+            <span class="blog-read-time" style="margin-left:auto">5 min read</span>
+          </div>
+          <h3 style="margin-bottom:var(--space-2)">2026 Architectural Titanium Spectacle Trends</h3>
+          <p style="flex-grow:1; margin-bottom:var(--space-4)">Explore lightweight Japanese titanium and geometric rimless frame aesthetics crafted for executives.</p>
+          <div class="blog-card-footer" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:var(--space-4)">
+            <div class="blog-author-mini">
+              <img src="assets/images/team_stylist.png" alt="Priya Nair" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--sapphire)" />
+              <span>Priya Nair</span>
+            </div>
+            <a href="blog-details.html?id=titanium" class="btn btn-primary btn-sm" style="padding:var(--space-2) var(--space-4); font-size:var(--text-xs); border-radius:var(--radius-full)">Read Article</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="blog-card reveal stagger-2">
+        <div class="blog-card-img" style="height:220px;overflow:hidden">
+          <img src="assets/images/service_diag.png" alt="Dry Eye Syndrome Management" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+        <div class="blog-card-body" style="display:flex; flex-direction:column; height:calc(100% - 220px)">
+          <div class="blog-meta">
+            <span class="blog-category">Clinical Diagnostics</span>
+            <span class="blog-date">2 Jul 2026</span>
+            <span class="blog-read-time" style="margin-left:auto">6 min read</span>
+          </div>
+          <h3 style="margin-bottom:var(--space-2)">Dry Eye Syndrome &amp; Tear-Film Therapy</h3>
+          <p style="flex-grow:1; margin-bottom:var(--space-4)">Over 40% of workstation users suffer ocular desiccation. Discover clinical tear-film replenishment options.</p>
+          <div class="blog-card-footer" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:var(--space-4)">
+            <div class="blog-author-mini">
+              <img src="assets/images/team_2.png" alt="Dr. Ananya Sharma" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--sapphire)" />
+              <span>Dr. Ananya Sharma</span>
+            </div>
+            <a href="blog-details.html?id=dry-eye" class="btn btn-primary btn-sm" style="padding:var(--space-2) var(--space-4); font-size:var(--text-xs); border-radius:var(--radius-full)">Read Article</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="blog-card reveal stagger-3">
+        <div class="blog-card-img" style="height:220px;overflow:hidden">
+          <img src="assets/images/blog_progressive_lenses.png" alt="Progressive vs Bifocal Lenses" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+        <div class="blog-card-body" style="display:flex; flex-direction:column; height:calc(100% - 220px)">
+          <div class="blog-meta">
+            <span class="blog-category">Lens Surfacing</span>
+            <span class="blog-date">25 Jun 2026</span>
+            <span class="blog-read-time" style="margin-left:auto">7 min read</span>
+          </div>
+          <h3 style="margin-bottom:var(--space-2)">Progressive HD Varifocals vs Bifocals</h3>
+          <p style="flex-grow:1; margin-bottom:var(--space-4)">A technical evaluation of freeform progressive corridors versus traditional lined bifocals.</p>
+          <div class="blog-card-footer" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:var(--space-4)">
+            <div class="blog-author-mini">
+              <img src="assets/images/team_1.png" alt="Dr. Suresh Iyer" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--sapphire)" />
+              <span>Dr. Suresh Iyer</span>
+            </div>
+            <a href="blog-details.html?id=varifocals" class="btn btn-primary btn-sm" style="padding:var(--space-2) var(--space-4); font-size:var(--text-xs); border-radius:var(--radius-full)">Read Article</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- ═══ NEW SECTION 2: EXPERT CONTRIBUTORS ═══ -->
+  <section class="section bg-secondary" aria-label="Expert Contributors">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-label" style="justify-content:center">Our Authors</span>
+        <h2 class="section-title reveal" style="text-align:center">Meet the Vision Experts <span>Behind Every Article</span></h2>
+        <p class="section-subtitle reveal stagger-2" style="max-width:700px;margin-inline:auto">Every article published by OptiLux is reviewed and written by experienced optometrists and optical specialists committed to evidence-based eye care.</p>
+      </div>
+
+      <div class="contributors-grid">
+        
+        <!-- Author 1 -->
+        <div class="contributor-card reveal">
+          <div class="contributor-photo-wrap">
+            <img src="assets/images/team_1.png" alt="Dr. Suresh Iyer" />
+          </div>
+          <h3>Dr. Suresh Iyer</h3>
+          <span class="contributor-role">Chief Optometrist</span>
+          <p style="font-size:var(--text-xs); color:var(--text-secondary); margin-bottom:var(--space-3)">Specializes in computerized diagnostics, axial length scans, and advanced progressive fitting.</p>
+          <div class="contributor-stats">
+            <span>Experience: <strong>15+ Yrs</strong></span>
+            <span>|</span>
+            <span>Articles: <strong>24 Published</strong></span>
+          </div>
+          <a href="blog.html?author=suresh" class="btn btn-primary btn-sm contributor-btn" style="border-radius:var(--radius-full)">View Articles</a>
+        </div>
+
+        <!-- Author 2 -->
+        <div class="contributor-card reveal stagger-2">
+          <div class="contributor-photo-wrap">
+            <img src="assets/images/team_2.png" alt="Dr. Ananya Sharma" />
+          </div>
+          <h3>Dr. Ananya Sharma</h3>
+          <span class="contributor-role">Pediatric Optometrist</span>
+          <p style="font-size:var(--text-xs); color:var(--text-secondary); margin-bottom:var(--space-3)">Focuses on children's vision development, childhood myopia control, and binocular alignment.</p>
+          <div class="contributor-stats">
+            <span>Experience: <strong>8+ Yrs</strong></span>
+            <span>|</span>
+            <span>Articles: <strong>16 Published</strong></span>
+          </div>
+          <a href="blog.html?author=ananya" class="btn btn-primary btn-sm contributor-btn" style="border-radius:var(--radius-full)">View Articles</a>
+        </div>
+
+        <!-- Author 3 -->
+        <div class="contributor-card reveal stagger-3">
+          <div class="contributor-photo-wrap">
+            <img src="assets/images/team_stylist.png" alt="Priya Nair" />
+          </div>
+          <h3>Priya Nair</h3>
+          <span class="contributor-role">Senior Styling Consultant</span>
+          <p style="font-size:var(--text-xs); color:var(--text-secondary); margin-bottom:var(--space-3)">Expert in frame morphology, bridge geometries, color theory, and Japanese titanium curation.</p>
+          <div class="contributor-stats">
+            <span>Experience: <strong>10+ Yrs</strong></span>
+            <span>|</span>
+            <span>Articles: <strong>12 Published</strong></span>
+          </div>
+          <a href="blog.html?author=priya" class="btn btn-primary btn-sm contributor-btn" style="border-radius:var(--radius-full)">View Articles</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NEW SECTION 3: MONTHLY KNOWLEDGE DIGEST ═══ -->
+  <section class="section bg-primary" aria-label="Monthly Knowledge Digest">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-label" style="justify-content:center">Featured Insights</span>
+        <h2 class="section-title reveal" style="text-align:center">This Month's <span>Vision Highlights</span></h2>
+        <p class="section-subtitle reveal stagger-2" style="max-width:700px;margin-inline:auto">A curated summary of the latest clinical discoveries, eyewear innovations, and optical lifestyle recommendations from our editorial team.</p>
+      </div>
+
+      <div class="digest-row">
+        
+        <!-- Left: Image -->
+        <div class="reveal-left" style="border-radius:var(--radius-2xl);overflow:hidden;height:520px;box-shadow:var(--shadow-xl)">
+          <img src="assets/images/diag_lab.png" alt="Modern optician diagnostic laboratory workstation" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+
+        <!-- Right: Highlights list -->
+        <div class="reveal-right digest-list">
+          
+          <div class="digest-item">
+            <div class="digest-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 20h14.4c.4 0 .8-.2.8-.6V4.6c0-.4-.4-.6-.8-.6H4.8c-.4 0-.8.2-.8.6v14.8c0 .4.4.6.8.6z"/><path d="M16 8H8"/><path d="M16 12H8"/></svg>
+            </div>
+            <div>
+              <h3>Latest Research</h3>
+              <p>Evaluating new peripheral defocus lenses for childhood myopia control in double-blind clinical trials.</p>
+              <a href="blog-details.html?id=myopia" class="digest-item-link">Learn More &rarr;</a>
+            </div>
+          </div>
+
+          <div class="digest-item">
+            <div class="digest-item-icon" style="color:var(--sapphire); border-color:rgba(42, 157, 143, 0.2)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-6 6"/><path d="m10.2 7.8 6 6"/></svg>
+            </div>
+            <div>
+              <h3>Editor's Recommendation</h3>
+              <p>Top Japanese titanium aviator structures built with Beta-Titanium alloys for ultra-flexible temples.</p>
+              <a href="blog-details.html?id=titanium" class="digest-item-link">Learn More &rarr;</a>
+            </div>
+          </div>
+
+          <div class="digest-item">
+            <div class="digest-item-icon" style="color:var(--sapphire); border-color:rgba(212, 165, 90, 0.2)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div>
+              <h3>Most Read Guide</h3>
+              <p>varifocal centration guidelines: How pupil distance alignment dictates visual field widths.</p>
+              <a href="blog-details.html?id=varifocals" class="digest-item-link">Learn More &rarr;</a>
+            </div>
+          </div>
+
+          <div class="digest-item">
+            <div class="digest-item-icon" style="color:var(--emerald); border-color:rgba(46, 196, 182, 0.2)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </div>
+            <div>
+              <h3>Frame Innovation</h3>
+              <p>The rise of plant-based bio-acetate: Combining circular durability with crystal frame clarity.</p>
+              <a href="blog-details.html?id=titanium" class="digest-item-link">Learn More &rarr;</a>
+            </div>
+          </div>
+
+          <div class="digest-item">
+            <div class="digest-item-icon" style="color:var(--sapphire); border-color:rgba(42, 157, 143, 0.2)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>Eye Wellness Tip</h3>
+              <p>Combatting computer fatigue with the 20-20-20 rule and targeted meibomian gland compresses.</p>
+              <a href="blog-details.html?id=dry-eye" class="digest-item-link">Learn More &rarr;</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:var(--space-4);display:inline-flex" aria-label="OptiLux Home">
+            <div class="nav-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/><path d="M2 12h0.5"/><path d="M21.5 12h0.5"/></svg>
+            </div>
+            <div>
+              <span class="nav-logo-text" style="color:#fff">Opti<span>Lux</span></span>
+              <span class="nav-logo-sub">Precision Eyewear</span>
+            </div>
+          </a>
+          <p>Premium optical destination offering stylish eyewear, advanced lens solutions, and professional eye care with precision, comfort, and trusted expertise.</p>
+          <div class="footer-socials" style="margin-top:var(--space-5)">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Pinterest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 20l4 -9" />
+                <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">→ Home</a></li>
+            <li><a href="home2.html" class="footer-link">→ Home 2</a></li>
+            <li><a href="about.html" class="footer-link">→ About</a></li>
+            <li><a href="services.html" class="footer-link">→ Services</a></li>
+            <li><a href="gallery.html" class="footer-link">→ Gallery</a></li>
+            <li><a href="blog.html" class="footer-link">→ Blog</a></li>
+            <li><a href="contact.html" class="footer-link">→ Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span>42 MG Road,<br>Koramangala,<br>Bangalore,<br>560095</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href="tel:+919876543210" style="color:inherit;text-decoration:none">+91 98765 43210</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <a href="mailto:hello@optilux.in" style="color:inherit;text-decoration:none">hello@optilux.in</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.5);margin-bottom:var(--space-3)">Subscribe to receive exclusive eyewear updates, lens care tips, special offers and latest collections.</p>
+          <form class="footer-newsletter" data-form="newsletter">
+            <input type="email" placeholder="Your email" data-validate="required,email" aria-label="Newsletter email" />
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 OptiLux. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <span>|</span>
+          <a href="sitemap.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

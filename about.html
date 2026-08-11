@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — OptiLux Premium Eyewear</title>
+  <meta name="description" content="Learn about OptiLux — 18 years of clinical optometry care, bespoke titanium frame fittings, and advanced diagnostics." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    /* ─── Bespoke Principles Card Refinements ─── */
+    .about-principles-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: var(--space-8) !important;
+    }
+    
+    .principle-card {
+      background: var(--bg-primary) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-xl) !important;
+      padding: var(--space-8) var(--space-6) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      height: 100% !important;
+      transition: var(--transition-spring) !important;
+    }
+    
+    .principle-card:hover {
+      transform: translateY(-8px) !important;
+      box-shadow: var(--shadow-lg) !important;
+    }
+    
+    .principle-icon-wrap {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 60px !important;
+      height: 60px !important;
+      background: rgba(42, 157, 143, 0.08) !important;
+      border-radius: var(--radius-full) !important;
+      color: var(--sapphire) !important;
+      margin-bottom: var(--space-6) !important;
+      transition: var(--transition-base) !important;
+    }
+    
+    .principle-card:hover .principle-icon-wrap {
+      background: var(--sapphire) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+    
+    .principle-card h3 {
+      font-family: var(--font-display) !important;
+      font-size: var(--text-lg) !important;
+      font-weight: 700 !important;
+      margin-bottom: var(--space-3) !important;
+    }
+    
+    .principle-card p {
+      font-size: var(--text-sm) !important;
+      color: var(--text-secondary) !important;
+      line-height: 1.6 !important;
+      margin: 0 !important;
+    }
+    
+    @media (max-width: 1024px) {
+      .about-principles-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .about-principles-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ─── Vision & Mission Section Styles ─── */
+    .vision-mission-card {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-2xl) !important;
+      padding: var(--space-8) !important;
+      box-shadow: var(--shadow-sm) !important;
+      position: relative !important;
+      overflow: hidden !important;
+      transition: var(--transition-spring) !important;
+    }
+    
+    .vision-mission-card:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: var(--shadow-md) !important;
+      border-color: rgba(42, 157, 143, 0.25) !important;
+    }
+    
+    .vision-mission-icon-container {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 56px !important;
+      height: 56px !important;
+      border-radius: var(--radius-xl) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(42, 157, 143, 0.2) !important;
+      color: var(--sapphire) !important;
+      margin-bottom: var(--space-6) !important;
+    }
+    
+    .vision-mission-heading {
+      font-family: var(--font-display) !important;
+      font-size: var(--text-2xl) !important;
+      font-weight: 800 !important;
+      color: var(--text-primary) !important;
+      margin-bottom: var(--space-3) !important;
+    }
+    
+    .vision-mission-text {
+      font-size: var(--text-md) !important;
+      color: var(--text-secondary) !important;
+      line-height: 1.7 !important;
+      margin: 0 !important;
+    }
+    
+    .values-strip {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-around !important;
+      flex-wrap: wrap !important;
+      gap: var(--space-6) !important;
+      background: var(--bg-secondary) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-xl) !important;
+      padding: var(--space-6) var(--space-8) !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    
+    .value-strip-item {
+      display: flex !important;
+      align-items: center !important;
+      gap: var(--space-3) !important;
+      font-family: var(--font-display) !important;
+      font-size: var(--text-md) !important;
+      font-weight: 700 !important;
+      color: var(--text-primary) !important;
+    }
+    
+    .value-strip-item svg {
+      color: var(--sapphire) !important;
+    }
+
+    /* ─── Trust Section Styles ─── */
+    .trust-cards-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: var(--space-8) !important;
+    }
+    
+    .trust-card {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-2xl) !important;
+      padding: var(--space-8) !important;
+      box-shadow: var(--shadow-sm) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      transition: var(--transition-spring) !important;
+    }
+    
+    .trust-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: var(--shadow-md) !important;
+      border-color: rgba(42, 157, 143, 0.25) !important;
+    }
+    
+    .trust-card-icon-wrap {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 52px !important;
+      height: 52px !important;
+      border-radius: var(--radius-xl) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(42, 157, 143, 0.2) !important;
+      color: var(--sapphire) !important;
+      margin-bottom: var(--space-5) !important;
+      transition: var(--transition-base) !important;
+    }
+    
+    .trust-card:hover .trust-card-icon-wrap {
+      background: var(--sapphire) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+    
+    .trust-card h3 {
+      font-family: var(--font-display) !important;
+      font-size: var(--text-lg) !important;
+      font-weight: 700 !important;
+      color: var(--text-primary) !important;
+      margin-bottom: var(--space-2) !important;
+    }
+    
+    .trust-card p {
+      font-size: var(--text-sm) !important;
+      color: var(--text-secondary) !important;
+      line-height: 1.6 !important;
+      margin: 0 !important;
+    }
+    
+    @media (max-width: 1024px) {
+      .trust-cards-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .trust-cards-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+</head>
+<body>
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">Opti<span>Lux</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+      <div class="preloader-dots"><div class="preloader-dot"></div><div class="preloader-dot"></div><div class="preloader-dot"></div></div>
+    </div>
+  </div>
+  <div id="page-progress"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="OptiLux Home">
+        <div class="nav-logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/><path d="M2 12h0.5"/><path d="M21.5 12h0.5"/></svg>
+        </div>
+        <div>
+          <span class="nav-logo-text">Opti<span>Lux</span></span>
+          <span class="nav-logo-sub">Precision Eyewear</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="home2.html" class="nav-link">Home 2</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-theme-toggle title="Toggle Dark Mode" aria-label="Toggle theme">
+          <span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+          <span class="icon-sun" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        </button>
+        <button class="nav-icon-btn" data-rtl-toggle title="Toggle RTL" aria-label="Toggle RTL">RTL</button>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Book Eye Test</a>
+        
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="home2.html" class="mobile-nav-link">Home 2</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="gallery.html" class="mobile-nav-link">Gallery</a>
+    <a href="blog.html" class="mobile-nav-link">Blog</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+    <a href="login.html" class="mobile-nav-link">Login</a>
+    <a href="signup.html" class="mobile-nav-link">Signup</a>
+    <a href="contact.html" class="mobile-nav-cta">Book Eye Test</a>
+  </div>
+
+  <!-- ═══ SECTION 1: PAGE HERO ═══ -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('assets/images/blog_exam.png'); background-size: cover; background-position: center;">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(18,16,15,0.92) 0%, rgba(18,16,15,0.7) 100%)"></div>
+    </div>
+    <div class="container page-hero-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="color:rgba(255,255,255,0.7)">About Us</span></nav>
+      <h1 class="page-hero-title">About <span style="color:var(--sapphire)">OptiLux</span></h1>
+      <p class="page-hero-desc">18 years of commitment to optical precision. Meet the founders, our qualified team, and the laboratory behind our bespoke frames.</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 2: OUR STORY ═══ -->
+  <section class="section bg-primary">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:center">
+        <div class="reveal-left">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title" style="text-align:left">Bespoke Fitting &amp; <span style="color:var(--sapphire)">Clinical Care</span></h2>
+          <p style="margin-bottom:var(--space-5)">OptiLux was founded in 2008 by Dr. Suresh Iyer, a qualified optometrist who believed that visual acuity diagnostics and custom-fitted frame tailoring should be treated with the highest precision. Starting as a boutique consultation clinic, we have expanded to serve over 15,000 satisfied patients across the region.</p>
+          <p style="margin-bottom:var(--space-5)">Every frame is tailored to the patient's visual field, inter-pupillary distance, and facial morphology. We pair the latest lenses with premium titanium and custom acetate materials sourced worldwide.</p>
+          <div style="display:flex;gap:var(--space-8);margin-top:var(--space-8)">
+            <div>
+              <div style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:900;color:var(--sapphire)">2008</div>
+              <div style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em">Clinic Founded</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:900;color:var(--sapphire)">15K+</div>
+              <div style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em">Patients Served</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:900;color:var(--sapphire)">3</div>
+              <div style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em">Studio Locations</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right" style="position:relative">
+          <img src="assets/images/blog_exam.png" alt="Dr. Suresh Iyer during custom refraction test" style="border-radius:var(--radius-xl);width:100%;height:380px;object-fit:cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NEW SECTION: VISION & MISSION ═══ -->
+  <section class="section bg-primary" aria-label="Vision and Mission">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-label" style="justify-content:center">Our Purpose</span>
+        <h2 class="section-title reveal" style="text-align:center">Guided by <span>Vision &amp; Purpose</span></h2>
+        <p class="section-subtitle reveal stagger-2" style="max-width:700px;margin-inline:auto">How our long-term aspirations and day-to-day commitments shape our approach to advanced diagnostics and bespoke frame styling.</p>
+      </div>
+      <div class="grid grid-2" style="margin-top:var(--space-10); margin-bottom:var(--space-12); gap: var(--space-8)">
+        
+        <!-- Left: Vision Card -->
+        <div class="vision-mission-card reveal-left">
+          <div class="vision-mission-icon-container">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span class="section-label" style="margin-bottom:var(--space-2)">Our Vision</span>
+          <h3 class="vision-mission-heading">Pioneering Visionary Style</h3>
+          <p class="vision-mission-text">To be the region's leading authority in advanced diagnostics and luxury bespoke eyewear, redefining the intersection of visual health and high-end fashion.</p>
+        </div>
+
+        <!-- Right: Mission Card -->
+        <div class="vision-mission-card reveal-right">
+          <div class="vision-mission-icon-container" style="border-color:rgba(42,157,143,0.3);color:var(--sapphire)">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <span class="section-label" style="margin-bottom:var(--space-2)">Our Mission</span>
+          <h3 class="vision-mission-heading">Precision in Every Detail</h3>
+          <p class="vision-mission-text">To deliver customized ophthalmic care through state-of-the-art diagnostic screening and handcrafted frame styling, ensuring visual perfection for every patient.</p>
+        </div>
+
+      </div>
+
+      <!-- Values Highlights Strip -->
+      <div class="values-strip reveal">
+        <div class="value-strip-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Clinical Excellence</span>
+        </div>
+        <div class="value-strip-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Personalized Care</span>
+        </div>
+        <div class="value-strip-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Precision Craftsmanship</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 3: CORE VALUES ═══ -->
+  <section class="section bg-secondary">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-label" style="justify-content:center">Our Values</span>
+        <h2 class="section-title reveal" style="text-align:center">Bespoke <span>Principles</span></h2>
+        <p class="section-subtitle reveal stagger-2" style="max-width:700px;margin-inline:auto">Every handcrafted frame reflects our commitment to clinical precision, premium materials, and personalized care.</p>
+      </div>
+      <div class="about-principles-grid">
+        <div class="principle-card reveal">
+          <div class="principle-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Clinical Integrity</h3>
+          <p>Every prescription is validated using the latest digital non-contact tonometer and wave-front refractometer scans.</p>
+        </div>
+        <div class="principle-card reveal stagger-2">
+          <div class="principle-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Material Excellence</h3>
+          <p>We construct spectacles using premium block acetate, surgical-grade beta-titanium, and high-index lenses.</p>
+        </div>
+        <div class="principle-card reveal stagger-3">
+          <div class="principle-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>Ophthalmic Precision</h3>
+          <p>Our customized progressive lens centration mapping maintains a strict sub-millimeter visual tolerance limit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 4: THE TEAM ═══ -->
+  <section class="section bg-primary">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-label" style="justify-content:center">Medical Experts</span>
+        <h2 class="section-title reveal" style="text-align:center">Meet Our <span>Resident Doctors</span></h2>
+        <p class="section-subtitle reveal stagger-2" style="max-width:700px;margin-inline:auto">Our experienced optometrists and vision specialists combine advanced clinical expertise with personalized care to deliver exceptional eye health solutions.</p>
+      </div>
+      <div class="grid grid-4 gap-6">
+        
+        <!-- Doctor 1 -->
+        <div class="card-glass reveal" style="padding:0;overflow:hidden">
+          <div style="height:250px;overflow:hidden">
+            <img src="assets/images/team_1.png" alt="Dr. Suresh Iyer" style="width:100%;height:100%;object-fit:cover" />
+          </div>
+          <div style="padding:var(--space-4)">
+            <h4 style="font-family:var(--font-display);margin-bottom:2px">Dr. Suresh Iyer</h4>
+            <p style="font-size:var(--text-xs);color:var(--sapphire);font-weight:700;text-transform:uppercase;margin-bottom:var(--space-2)">Chief Optometrist</p>
+            <p style="font-size:var(--text-xs);color:var(--text-secondary)">18+ years experience in refractive care and axial length management.</p>
+          </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="card-glass reveal stagger-2" style="padding:0;overflow:hidden">
+          <div style="height:250px;overflow:hidden">
+            <img src="assets/images/team_2.png" alt="Dr. Ananya Sharma" style="width:100%;height:100%;object-fit:cover" />
+          </div>
+          <div style="padding:var(--space-4)">
+            <h4 style="font-family:var(--font-display);margin-bottom:2px">Dr. Ananya Sharma</h4>
+            <p style="font-size:var(--text-xs);color:var(--sapphire);font-weight:700;text-transform:uppercase;margin-bottom:var(--space-2)">Paediatric Optometrist</p>
+            <p style="font-size:var(--text-xs);color:var(--text-secondary)">Specialist in childhood myopia diagnostics and orthoptics testing.</p>
+          </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="card-glass reveal stagger-3" style="padding:0;overflow:hidden">
+          <div style="height:250px;overflow:hidden">
+            <img src="assets/images/hero_eye_exam.png" alt="Dr. Rajesh Verma" style="width:100%;height:100%;object-fit:cover" />
+          </div>
+          <div style="padding:var(--space-4)">
+            <h4 style="font-family:var(--font-display);margin-bottom:2px">Dr. Rajesh Verma</h4>
+            <p style="font-size:var(--text-xs);color:var(--sapphire);font-weight:700;text-transform:uppercase;margin-bottom:var(--space-2)">Contact Lens Specialist</p>
+            <p style="font-size:var(--text-xs);color:var(--text-secondary)">Expert in complex toric lenses, corneal mapping, and dry eye care.</p>
+          </div>
+        </div>
+
+        <!-- Doctor 4 -->
+        <div class="card-glass reveal stagger-4" style="padding:0;overflow:hidden">
+          <div style="height:250px;overflow:hidden">
+            <img src="assets/images/team_stylist.png" alt="Dr. Priya Nair" style="width:100%;height:100%;object-fit:cover" />
+          </div>
+          <div style="padding:var(--space-4)">
+            <h4 style="font-family:var(--font-display);margin-bottom:2px">Dr. Priya Nair</h4>
+            <p style="font-size:var(--text-xs);color:var(--sapphire);font-weight:700;text-transform:uppercase;margin-bottom:var(--space-2)">Senior Frame Stylist</p>
+            <p style="font-size:var(--text-xs);color:var(--text-secondary)">Aesthetic facial geometry mapping and Japanese titanium frame consultations.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  
+
+  <!-- ═══ INJECTED UNIQUE SECTION 6 ═══ -->
+  <section class="section bg-primary" aria-label="Tailored Our Heritage">
+    <div class="container">
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:var(--space-12);align-items:center">
+        <div class="reveal-left">
+          <span class="section-label">About Exclusive</span>
+          <h2 class="section-title" style="text-align:left;margin-bottom:var(--space-4)">Tailored <span>Our Heritage</span></h2>
+          <p style="color:var(--text-secondary);margin-bottom:var(--space-6)">Experience the pinnacle of optical precision. Our heritage division is specifically tailored for those who demand excellence in every detail. We utilize bespoke methodologies to ensure your vision is uncompromised.</p>
+          <div style="display:flex;gap:var(--space-4)">
+             <div class="glass-container float-anim" style="padding:var(--space-4);border-radius:var(--radius-lg)">
+                <h4 style="color:var(--cyan);margin-bottom:4px">100%</h4>
+                <div style="font-size:var(--text-xs);color:var(--text-muted)">Precision Rate</div>
+             </div>
+             <div class="glass-container float-anim" style="padding:var(--space-4);border-radius:var(--radius-lg);animation-delay:1s">
+                <h4 style="color:var(--sapphire);margin-bottom:4px">24/7</h4>
+                <div style="font-size:var(--text-xs);color:var(--text-muted)">Support Available</div>
+             </div>
+          </div>
+        </div>
+        <div class="reveal-blur" style="border-radius:var(--radius-2xl);overflow:hidden;position:relative;height:450px;box-shadow:var(--shadow-xl)">
+          <img src="assets/images/service_diag.png" alt="Our Heritage" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NEW SECTION: WHY PATIENTS TRUST OPTILUX ═══ -->
+  <section class="section bg-secondary" aria-label="Why Patients Trust OptiLux">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-label" style="justify-content:center">Why Choose Us</span>
+        <h2 class="section-title reveal">Why Patients Trust <span>OptiLux</span></h2>
+        <p class="section-subtitle reveal stagger-2" style="max-width:700px;margin-inline:auto">We combine clinical expertise with state-of-the-art diagnostics and bespoke frame styling to deliver an uncompromised standard of precision vision care.</p>
+      </div>
+
+      <div class="trust-cards-grid" style="margin-bottom:var(--space-10)">
+        
+        <!-- Card 1 -->
+        <div class="trust-card reveal-blur stagger-1">
+          <div class="trust-card-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M16.24 16.24l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+          </div>
+          <h3>Advanced Diagnostic Technology</h3>
+          <p>Our clinic is equipped with the latest non-contact tonometers, corneal topographers, and wave-front refractometers for visual field screening.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="trust-card reveal-blur stagger-2">
+          <div class="trust-card-icon-wrap" style="color:var(--sapphire);border-color:rgba(42, 157, 143, 0.2)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Certified Vision Specialists</h3>
+          <p>Our resident doctors bring 18+ years of clinical optometry care, paediatric diagnostics, and specialized lens consultations.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="trust-card reveal-blur stagger-3">
+          <div class="trust-card-icon-wrap" style="color:var(--sapphire);border-color:rgba(42, 157, 143, 0.2)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          </div>
+          <h3>Personalized Lens Solutions</h3>
+          <p>Custom progressive lens centration mapping and facial geometry analysis tailored to your unique facial morphology.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="trust-card reveal-blur stagger-4">
+          <div class="trust-card-icon-wrap" style="color:var(--emerald);border-color:rgba(46, 196, 182, 0.2)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Lifetime Care &amp; Follow-up</h3>
+          <p>Every patient receives comprehensive post-purchase support, frame maintenance checkups, and routine refraction reviews.</p>
+        </div>
+
+      </div>
+
+      <div class="text-center">
+        <a href="contact.html" class="btn btn-primary btn-lg">Book Your Eye Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INJECTED UNIQUE SECTION 8 ═══ -->
+  <section class="section" style="background:var(--graphite-deep);color:#fff" aria-label="Sports Vision Banner">
+    <div class="container">
+      <div style="background:linear-gradient(135deg, rgba(42,157,143,0.1) 0%, rgba(42,157,143,0.28) 100%);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-2xl);padding:clamp(3rem,6vw,5rem);text-align:center" class="reveal-scale">
+        <span class="section-label" style="justify-content:center;color:var(--sapphire-light)">Sports Vision</span>
+        <h2 class="section-title" style="color:#fff">The State-of-the-Art <span>Difference</span></h2>
+        <p style="color:rgba(255,255,255,0.7);max-width:700px;margin:0 auto var(--space-8);font-size:var(--text-lg)">We redefine what it means to experience world-class optical care. This is not just eyecare; this is a completely tailored sensory upgrade.</p>
+        <div style="display:inline-flex;gap:var(--space-4)">
+            <a href="contact.html" class="btn btn-primary btn-lg">Explore Sports Vision</a>
+            <a href="about.html" class="btn btn-white btn-lg" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:var(--space-4);display:inline-flex" aria-label="OptiLux Home">
+            <div class="nav-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/><path d="M2 12h0.5"/><path d="M21.5 12h0.5"/></svg>
+            </div>
+            <div>
+              <span class="nav-logo-text" style="color:#fff">Opti<span>Lux</span></span>
+              <span class="nav-logo-sub">Precision Eyewear</span>
+            </div>
+          </a>
+          <p>Premium optical destination offering stylish eyewear, advanced lens solutions, and professional eye care with precision, comfort, and trusted expertise.</p>
+          <div class="footer-socials" style="margin-top:var(--space-5)">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Pinterest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 20l4 -9" />
+                <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">→ Home</a></li>
+            <li><a href="home2.html" class="footer-link">→ Home 2</a></li>
+            <li><a href="about.html" class="footer-link">→ About</a></li>
+            <li><a href="services.html" class="footer-link">→ Services</a></li>
+            <li><a href="gallery.html" class="footer-link">→ Gallery</a></li>
+            <li><a href="blog.html" class="footer-link">→ Blog</a></li>
+            <li><a href="contact.html" class="footer-link">→ Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span>42 MG Road,<br>Koramangala,<br>Bangalore,<br>560095</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href="tel:+919876543210" style="color:inherit;text-decoration:none">+91 98765 43210</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <a href="mailto:hello@optilux.in" style="color:inherit;text-decoration:none">hello@optilux.in</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.5);margin-bottom:var(--space-3)">Subscribe to receive exclusive eyewear updates, lens care tips, special offers and latest collections.</p>
+          <form class="footer-newsletter" data-form="newsletter">
+            <input type="email" placeholder="Your email" data-validate="required,email" aria-label="Newsletter email" />
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 OptiLux. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <span>|</span>
+          <a href="sitemap.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
